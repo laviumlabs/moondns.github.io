@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoonDNS | Speed up your internet!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #0f172a; color: #f8fafc; overflow-x: hidden; }
+        .glow-button {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+        .glow-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(56, 189, 248, 0.6);
+        }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans">
+
+    <nav class="p-6 flex justify-between items-center max-w-6xl mx-auto w-full">
+        <div class="text-2xl font-bold flex items-center gap-2">
+            <i class="fas fa-bolt text-sky-400"></i> SwiftDNS
+        </div>
+        <div class="hidden md:flex space-x-8 text-gray-400">
+            <a href="#" class="hover:text-white transition">Home</a>
+            <a href="#" class="hover:text-white transition">Privacy</a>
+            <a href="#" class="hover:text-white transition">Support</a>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col items-center justify-center text-center px-4 py-12">
+        <h1 class="text-5xl md:text-7xl font-extrabold mb-4 bg-gradient-to-r from-sky-300 via-blue-500 to-indigo-400 bg-clip-text text-transparent">
+            MoonDNS - Smart DNS Changer and Switcher
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl max-w-xl mb-12">
+            Speed up your internet. Auto-select fastest DNS. 
+        </p>
+
+        <div class="relative group">
+            <div class="absolute -inset-1 bg-gradient-to-r from-sky-600 to-indigo-600 rounded-2xl blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+            
+            <button onclick="handleDownload()" class="glow-button relative bg-sky-500 hover:bg-sky-400 text-white text-3xl md:text-4xl font-black px-12 py-8 rounded-2xl flex flex-col items-center gap-2">
+                <span class="flex items-center gap-4">
+                    <i class="fas fa-download"></i> DOWNLOAD NOW
+                </span>
+                <span class="text-xs font-medium opacity-80 uppercase tracking-widest">Version 1.0.0 • Windows 10+</span>
+            </button>
+        </div>
+
+    </main>
+
+    <section class="max-w-6xl mx-auto w-full px-4 pb-20 grid md:grid-cols-3 gap-8">
+        <div class="glass p-6 rounded-xl text-center">
+            <i class="fas fa-rocket text-3-xl text-sky-400 mb-4 block"></i>
+            <h3 class="font-bold mb-2">Zero Latency</h3>
+            <p class="text-sm text-gray-400">Auto-selects and applies the fastest DNS based on your current location.</p>
+        </div>
+        <div class="glass p-6 rounded-xl text-center">
+            <i class="fas fa-lock text-3-xl text-indigo-400 mb-4 block"></i>
+            <h3 class="font-bold mb-2">Over 10 pre-included DNS servers</h3>
+            <p class="text-sm text-gray-400">Over 10 top DNS servers are pre-included in MoonDNS - the BEST free DNS changer on the planet.</p>
+        </div>
+        <div class="glass p-6 rounded-xl text-center">
+            <i class="fas fa-globe text-3-xl text-blue-400 mb-4 block"></i>
+            <h3 class="font-bold mb-2">Quick and Easy DNS switching</h3>
+            <p class="text-sm text-gray-400">MoonDNS - Smart DNS Changer and Switcher lets you change your DNS in a matter of a seconds.</p>
+        </div>
+    </section>
+
+    <footer class="text-center py-8 text-gray-600 border-t border-slate-800">
+        <p>&copy; 2026 MoonDNS Project. Built for speed.</p>
+    </footer>
+
+    <script>
+        function handleDownload() {
+            // Replace the URL below with your actual .exe or .dmg link
+            const downloadUrl = "https://moondns.github.io/moondns-setup.exe";
+            
+            // Visual feedback
+            const btn = document.querySelector('.glow-button');
+            btn.innerHTML = '<i class="fas fa-circle-notch fa-spin"></i> STARTING...';
+            
+            setTimeout(() => {
+                window.location.href = downloadUrl;
+                btn.innerHTML = '<span class="flex items-center gap-4"><i class="fas fa-check"></i> SAVED!</span>';
+                
+                // Reset after 3 seconds
+                setTimeout(() => {
+                    btn.innerHTML = `
+                        <span class="flex items-center gap-4">
+                            <i class="fas fa-download"></i> DOWNLOAD NOW
+                        </span>
+                        <span class="text-xs font-medium opacity-80 uppercase tracking-widest">Version 1.0.0 • Windows 10+</span>
+                    `;
+                }, 3000);
+            }, 800);
+        }
+    </script>
+
+</body>
+</html>
